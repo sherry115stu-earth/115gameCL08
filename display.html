@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lesson8｜角和腳</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 89% 0%,#363064,transparent 48%),#11152f;color:#f6f5ff;font:17px system-ui,sans-serif;min-height:100vh}main{width:min(1150px,94vw);margin:auto;padding:24px 0 45px}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #56547a;padding-bottom:18px}a{color:#cfbeff}button,.action{font:inherit;color:inherit;background:#29274a;border:1px solid #68618f;border-radius:14px;padding:13px 17px;cursor:pointer;text-decoration:none}button:hover,.action:hover{background:#43386d}button:disabled{opacity:.45;cursor:default}.primary{background:#bfa6ff;color:#16112d;font-weight:800}.muted{color:#c8c5df}h1{font-size:clamp(36px,7vw,84px);line-height:1.12;margin:.35em 0}h2{font-size:clamp(23px,4vw,52px);margin:12px 0}.home{display:grid;gap:20px;padding:10vh 0}.tiles,.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.tiles button{text-align:left}.stage{background:#201f3c;border:1px solid #514d78;border-radius:24px;margin:22px 0;padding:clamp(18px,4vw,46px)}.question{font-weight:800;font-size:clamp(28px,5vw,72px);line-height:1.23;margin:20px 0}.art{font-size:clamp(50px,11vw,140px);text-align:center}.options>*{padding:18px;background:#2e2c52;border:2px solid #655c8e;border-radius:16px;font-size:clamp(19px,3vw,42px);font-weight:750;overflow-wrap:anywhere}.options .good{background:#214b48;border-color:#76dfbf}.options .bad{background:#613449;border-color:#f8a2b7}.options .picked{border-color:#e1c5ff}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.feedback{font-weight:750;font-size:clamp(18px,2.8vw,36px);margin-top:16px}.meta{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:#d2c2ff}.tv .stage{margin-top:6vh}.tv .options{grid-template-columns:repeat(3,1fr)}.active{border-color:#e1c5ff;background:#474077}input{font:inherit;padding:12px;border-radius:12px;width:min(420px,100%)}details{margin-top:18px}summary{cursor:pointer}#status{min-height:26px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffe398;outline-offset:3px}@media(max-width:600px){.tv .options{grid-template-columns:1fr}.options{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+</style>
+<main><nav><strong>🦌 第八課｜角和腳</strong><a class="action" href="./index.html">回首頁</a></nav><div id="app"></div><p id="status" class="muted" role="status"></p></main><script>
+const bank=[["形近字・找一找",[["「渴」和哪個字最像？",["追","角","喝"],2,null,null],["「枝」和哪個字最像？",["直","支","口"],1,null,null],["「意」的上半部是哪個字？",["立","心","音"],2,null,null],["「被」和哪個字都有「皮」？",["脫","影","波"],2,null,null]]],["形近字・填一填",[["跑了好久，我覺得口（　）。",["喝","蝎","渴"],2,null,null],["花鹿停下來（　）水。",["揭","喝","渴"],1,null,null],["鹿角被樹（　）卡住了。",["枝","技","支"],0,null,null],["微風吹過，河面起了（　）紋。",["波","破","被"],0,null,null]]],["部首・找一找",[["「喝」的部首是什麼？",["木","口","水"],1,null,null],["「渴」的部首是什麼？",["日","水（氵）","口"],1,null,null],["「枝」的部首是什麼？",["手","木","支"],1,null,null]]],["部首・同一家",[["哪個字和「獅」同部首？",["枝","喝","狗"],2,null,null],["哪個字和「意」同部首？",["想","音","直"],0,null,null],["哪個字和「追」同部首？",["速","救","度"],0,null,null]]],["部首・分類",[["哪一組的字都是肉部（月形）？",["渴、喝","腳、脫","直、枝"],1,null,null],["哪個字跟另外兩個的部首不同？",["被","追","速"],0,null,null]]],["句子詞語排序",[["依序點選，把詞語排成一句話。",["到河邊","喝水。","花鹿"],[2,0,1]],["依序點選，把詞語排成一句話。",["花鹿","看見自己的倒影。","在水中"],[0,2,1]],["依序點選，把詞語排成一句話。",["加快速度，","跑出樹林。","花鹿"],[2,0,1]]]],["看圖作答",[["哪一種動物在河邊喝水？",["大象","花鹿","獅子"],1,"🦌 💧",null],["圖中追趕花鹿的是誰？",["小狗","獅子","小兔子"],1,"🦁 ➜ 🦌",null],["圖中花鹿的角被什麼卡住？",["繩子","樹枝","石頭"],1,"🌿 🦌",null]]],["生字解釋",[["「口渴」的「渴」是指什麼？",["想睡覺","想喝水","想唱歌"],1,null,null],["「卻」在句子裡通常表示什麼？",["事情已經做完","後面的情況跟前面有轉折","兩個東西一樣重"],1,null,null],["「追趕」的「追」有什麼意思？",["站著不動","跟在後面想趕上","走向另一邊"],1,null,null]]],["圈詞意義",[["什麼是「口渴」？",["很累，想睡覺","嘴巴乾，想喝水","肚子餓，想吃東西"],1,null,null],["「倒影」是什麼？",["灑在地上的水","天空飄過的雲","水面映出的影像"],2,null,null],["「滿意」是什麼意思？",["覺得很好，符合心意","覺得害怕","覺得很口渴"],0,null,null],["「掙脫」是什麼意思？",["用力擺脫束縛","慢慢走過去","把東西綁得更緊"],0,null,null],["「速度」是指什麼？",["聲音的大小","快慢的程度","東西的重量"],1,null,null],["「直到放學」是什麼意思？",["每天一到學校","放學前的下課時間","一直到放學的時候"],2,null,null]]],["圈詞應用",[["花鹿口渴了，就到河邊（　）。",["喝水","畫畫","睡覺"],0,null,null],["水面平靜時，我看見了大樹的（　）。",["倒影","腳步","叫聲"],0,null,null],["我努力完成這幅畫，對成果很（　）。",["滿意","口渴","飛快"],0,null,null],["鹿角被（　）卡住了。",["天空","樹枝","草地"],1,null,null],["花鹿努力（　），終於離開樹林。",["喝水","掙脫","滿意"],1,null,null],["獅子追了過來，花鹿加快（　）逃跑。",["速度","重量","聲音"],0,null,null]]],["聽音辨詞",[["按播放，聽一聽是哪個詞。",["口罩","口渴","口角"],1,null,"口渴"],["按播放，聽一聽是哪個詞。",["花露水","花鹿","黃牛"],1,null,"花鹿"],["按播放，聽一聽是哪個詞。",["海水","喝水","河水"],1,null,"喝水"],["按播放，聽一聽是哪個詞。",["倒映","導引","倒影"],2,null,"倒影"],["按播放，聽一聽是哪個詞。",["慢一點","滿意","滿地"],1,null,"滿意"],["按播放，聽一聽是哪個詞。",["石子","獅子","柿子"],1,null,"獅子"],["按播放，聽一聽是哪個詞。",["樹枝","樹葉","數字"],0,null,"樹枝"],["按播放，聽一聽是哪個詞。",["掙脫","爭吵","蒸鍋"],0,null,"掙脫"],["按播放，聽一聽是哪個詞。",["速度","溫度","高度"],0,null,"速度"],["按播放，聽一聽是哪個詞。",["遲到","知道","直到"],2,null,"直到"]]],["生字造詞",[["「角」可以組成哪個通順的詞語？",["鹿魚","鹿水","鹿角"],2,null,null],["「腳」可以組成哪個通順的詞語？",["腳雨","腳步","腳書"],1,null,null],["「渴」可以組成哪個通順的詞語？",["手渴","月渴","口渴"],2,null,null],["「鹿」可以組成哪個通順的詞語？",["鹿風","花鹿","鹿水"],1,null,null],["「喝」可以組成哪個通順的詞語？",["喝門","喝書","喝水"],2,null,null],["「影」可以組成哪個通順的詞語？",["影杯","影子","影米"],1,null,null],["「意」可以組成哪個通順的詞語？",["滿意","意水","意鞋"],0,null,null],["「卻」可以組成哪個通順的詞語？",["卻水","卻樹","卻是"],2,null,null],["「獅」可以組成哪個通順的詞語？",["獅子","獅門","獅水"],0,null,null],["「追」可以組成哪個通順的詞語？",["追趕","追杯","追雨"],0,null,null],["「被」可以組成哪個通順的詞語？",["被米","被水","棉被"],2,null,null],["「枝」可以組成哪個通順的詞語？",["枝鞋","樹枝","枝門"],1,null,null],["「掙」可以組成哪個通順的詞語？",["掙米","掙花","掙脫"],2,null,null],["「脫」可以組成哪個通順的詞語？",["脫雨","脫鞋","脫樹葉"],1,null,null],["「速」可以組成哪個通順的詞語？",["速度","速門","速葉"],0,null,null],["「度」可以組成哪個通順的詞語？",["度葉","度鞋","溫度"],2,null,null],["「直」可以組成哪個通順的詞語？",["直雨","直線","直筆盒"],1,null,null],["「救」可以組成哪個通順的詞語？",["救門","救人","救桌"],1,null,null]]],["造詞到造句",[["哪一句的「卻」用得最通順？",["我卻了一杯水。","我穿上卻子。","我想出去玩，外面卻下雨了。"],2,null,null],["哪一句有用「又……又……」描述鹿角？",["花鹿又角又腳。","花鹿跑到河邊又。","花鹿的角又大又漂亮。"],2,null,null],["哪一句的「救」用得最通順？",["書包裡有一本救。","消防員救出受困的人。","哥哥救了一杯水。"],1,null,null]]],["生字讀音",[["「鹿角」的「角」怎麼念？",["ㄐㄧㄠˇ","ㄐㄩㄝˊ","ㄐㄧㄠˋ"],0,null,null],["「腳步」的「腳」怎麼念？",["ㄐㄧㄠˇ","ㄑㄧㄠˇ","ㄐㄧㄠˋ"],0,null,null],["「口渴」的「渴」怎麼念？",["ㄎㄜˋ","ㄎㄜˇ","ㄏㄜ"],1,null,null],["「花鹿」的「鹿」怎麼念？",["ㄌㄨˋ","ㄌㄨˊ","ㄋㄨˋ"],0,null,null],["「喝水」的「喝」怎麼念？",["ㄎㄜˇ","ㄏㄜˊ","ㄏㄜ"],2,null,null],["「影子」的「影」怎麼念？",["ㄧㄥˊ","ㄧㄥˇ","ㄧㄥˋ"],1,null,null],["「滿意」的「意」怎麼念？",["ㄧㄣ","ㄧˋ","ㄧˇ"],1,null,null],["「卻是」的「卻」怎麼念？",["ㄑㄩㄝ","ㄐㄩㄝˊ","ㄑㄩㄝˋ"],2,null,null],["「獅子」的「獅」怎麼念？",["ㄕ","ㄕˋ","ㄙ"],0,null,null],["「追趕」的「追」怎麼念？",["ㄗㄨㄟ","ㄓㄨㄟˋ","ㄓㄨㄟ"],2,null,null],["「棉被」的「被」怎麼念？",["ㄆㄧ","ㄅㄟˇ","ㄅㄟˋ"],2,null,null],["「樹枝」的「枝」怎麼念？",["ㄓ","ㄓˋ","ㄗ"],0,null,null],["「掙脫」的「掙」怎麼念？",["ㄗㄥ","ㄓㄥˇ","ㄓㄥ"],2,null,null],["「脫鞋」的「脫」怎麼念？",["ㄉㄨㄛ","ㄊㄨㄛˋ","ㄊㄨㄛ"],2,null,null],["「速度」的「速」怎麼念？",["ㄙㄨˋ","ㄕㄨˋ","ㄙㄨ"],0,null,null],["「溫度」的「度」怎麼念？",["ㄊㄨˋ","ㄉㄨˋ","ㄉㄨㄛˊ"],1,null,null],["「直線」的「直」怎麼念？",["ㄓˊ","ㄓˇ","ㄗˊ"],0,null,null],["「救人」的「救」怎麼念？",["ㄐㄧㄡˇ","ㄐㄧㄡˋ","ㄑㄧㄡˋ"],1,null,null]]]];
+const app=document.querySelector('#app'), status=document.querySelector('#status');
+const empty={g:-1,n:0,p:[],result:null,score:0,earned:[]};
+let state={...empty};
+function el(tag,str,cls){const node=document.createElement(tag);if(str)node.textContent=str;if(cls)node.className=cls;return node}
+function button(str,fn,cls='',disabled=false){const node=el('button',str,cls);node.disabled=disabled;node.onclick=fn;return node}
+function row(){return el('div','','row')}
+function save(next){
+  status.textContent='';
+  const area=document.activeElement.closest('.options, .row, .tiles');
+  const label=document.activeElement.textContent;
+  state={...next,score:next.earned.length};
+  render();
+  const buttons=[...app.querySelectorAll('button:not(:disabled)')].filter(node=>node.getClientRects().length);
+  const same=area&&buttons.find(node=>node.textContent===label);
+  const target=same||app.querySelector('.options button:not(:disabled)')||buttons[0];
+  if(target)target.focus();
+}
+function render(){app.replaceChildren();
+const menu=el('details');
+menu.open=state.g<0;
+menu.append(el('summary','選擇遊戲（14 種）'));
+const tiles=el('div','','tiles');
+tiles.style.marginTop='12px';
+bank.forEach(([name],g)=>tiles.append(button(name,()=>save({...empty,g}),state.g===g?'active':'')));
+menu.append(tiles);
+app.append(menu);
+const card=el('section','','stage');app.append(card);
+if(state.g<0){card.append(el('h1','角和腳'),el('p','選一個遊戲，用遙控器方向鍵與確認鍵，或用滑鼠操作。','muted'));return}
+const [name,qs]=bank[state.g], [prompt,choices,answer,art,spoken]=qs[state.n], complete=state.result!==null, ordered=Array.isArray(answer), good=ordered?answer:[answer];
+const meta=el('div','','meta');meta.append(el('span',name+'　'+(state.n+1)+'／'+qs.length),el('span','得分 '+state.score));card.append(meta);
+if(art)card.append(el('div',art,'art'));card.append(el('div',prompt,'question'));
+if(spoken){card.append(button('🔊 播放語音',()=>{if(!('speechSynthesis' in window)){status.textContent='請老師念出：'+spoken;return}const u=new SpeechSynthesisUtterance(spoken);u.lang='zh-TW';u.rate=.8;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')status.textContent='請老師念出：'+spoken};speechSynthesis.cancel();speechSynthesis.speak(u)}))}
+if(ordered)card.append(el('p','排序：'+(state.p.map(i=>choices[i]).join('　')||'＿＿＿＿＿＿'),'feedback'));
+const opts=el('div','','options');card.append(opts);choices.forEach((choice,i)=>{const picked=state.p.includes(i), cls=complete?(good.includes(i)&&!ordered?'good':picked&&state.result==='wrong'&&!ordered?'bad':picked?'picked':''):picked?'picked':'';const label=(ordered&&picked?state.p.indexOf(i)+1+'．':'')+choice;opts.append(button(label,()=>{const p=ordered?[...state.p,i]:[i];const done=!ordered||p.length===choices.length;const correct=done&&p.every((v,j)=>v===good[j]);save({...state,p,result:done?(correct?'right':'wrong'):null,earned:correct?[...new Set([...state.earned,state.n])]:state.earned})},cls,complete||picked))});
+if(complete){const ans=good.map(i=>choices[i]).join(ordered?'':'、');card.append(el('p',(state.result==='right'?'答對了！':state.result==='wrong'?'再想想。':'答案揭曉。')+'　'+ans,'feedback'))}
+{const buttons=row();buttons.append(button('上一題',()=>save({...state,n:state.n-1,p:[],result:null}), '',state.n===0),button('重選',()=>save({...state,p:[]}), '',!ordered||complete||!state.p.length),button('顯示答案',()=>save({...state,result:'shown'}),'',complete),button('下一題',()=>save({...state,n:state.n+1,p:[],result:null}),'primary',state.n>=qs.length-1),button('重新開始',()=>save({...empty,g:state.g})),button('回遊戲清單',()=>save({...empty})));card.append(buttons)}
+}
+document.addEventListener('keydown',event=>{
+  const directions={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['y',-1],ArrowDown:['y',1]};
+  const direction=directions[event.key];
+  if(!direction)return;
+  const items=[...document.querySelectorAll('a,summary,button:not(:disabled)')].filter(node=>node.getClientRects().length);
+  const current=document.activeElement;
+  if(!items.includes(current)){
+    if(items.length){event.preventDefault();items[0].focus()}
+    return;
+  }
+  const center=node=>{const rect=node.getBoundingClientRect();return {x:rect.left+rect.width/2,y:rect.top+rect.height/2}};
+  const [axis,sign]=direction, cross=axis==='x'?'y':'x', origin=center(current);
+  let next,best=Infinity;
+  for(const item of items){
+    const point=center(item), forward=(point[axis]-origin[axis])*sign;
+    if(forward<4)continue;
+    const cost=forward+4*Math.abs(point[cross]-origin[cross]);
+    if(cost<best){next=item;best=cost}
+  }
+  if(next){event.preventDefault();next.focus()}
+});
+document.body.classList.add('tv');
+render();
+</script></html>
